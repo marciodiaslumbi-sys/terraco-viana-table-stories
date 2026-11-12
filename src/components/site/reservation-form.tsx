@@ -34,23 +34,25 @@ export function ReservationForm() {
     setErrors((er) => ({ ...er, [k]: undefined }));
   };
 
-  const parsed = () => reservationSchema.safeParse({ ...form, guests: form.guests });
+  function validate() {
+    const result = reservationSchema.safeParse(form);
+    if (result.success) return result.data;
+    const fe: Partial<Record<keyof FormState, string>> = {};
+    for (const issue of result.error.issues) {
+      const key = issue.path[0] as keyof FormState;
+      if (!fe[key]) fe[key] = issue.message;
+    }
+    setErrors(fe);
+    return null;
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const result = parsed();
-    if (!result.success) {
-      const fe: Partial<Record<keyof FormState, string>> = {};
-      for (const issue of result.error.issues) {
-        const key = issue.path[0] as keyof FormState;
-        if (!fe[key]) fe[key] = issue.message;
-      }
-      setErrors(fe);
-      return;
-    }
+    const data = validate();
+    if (!data) return;
     setSubmitting(true);
     try {
-      await send({ data: result.data });
+      await send({ data });
       setDone(form);
       setForm(empty);
     } catch (err) {
@@ -65,12 +67,9 @@ export function ReservationForm() {
   }
 
   function sendWhatsApp() {
-    const result = parsed();
-    if (!result.success) {
-      onSubmit(new Event("submit") as unknown as FormEvent);
-      return;
-    }
-    window.open(whatsappUrl(reservationMessage(result.data)), "_blank", "noopener,noreferrer");
+    const data = validate();
+    if (!data) return;
+    window.open(whatsappUrl(reservationMessage(data)), "_blank", "noopener,noreferrer");
   }
 
   if (done) {
