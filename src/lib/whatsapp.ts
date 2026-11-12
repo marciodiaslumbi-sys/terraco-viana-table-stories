@@ -12,7 +12,7 @@ export type ReservationMessageInput = {
   date: string;
   time: string;
   guests: number;
-  notes?: string;
+  notes?: string | undefined;
 };
 
 export function formatDatePt(iso: string) {
