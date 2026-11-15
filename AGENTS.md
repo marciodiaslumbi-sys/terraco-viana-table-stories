@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All editable site content (contacts, hours, menu, gallery) lives in `src/content/site.ts`; pages read from it so the owner edits one file.
+- Gallery images carry an `illustrative` flag; "imagem ilustrativa" notices derive from it, so swapping in real photos needs no page edits.

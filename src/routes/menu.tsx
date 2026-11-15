@@ -36,7 +36,7 @@ function MenuPage() {
       </nav>
       <div className="mx-auto max-w-6xl space-y-24 px-6 py-20">
         {menuCategories.map((c) => (
-          <section key={c.id} id={c.id} className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+          <section key={c.id} id={c.id} className="grid scroll-mt-12 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
             <Reveal>
               <img src={c.image} alt={c.title} loading="lazy" width={1024} height={1024} className="aspect-square w-full rounded-2xl object-cover shadow-elegant" />
             </Reveal>

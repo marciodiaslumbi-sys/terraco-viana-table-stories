@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isWithinOpeningHours, reservationSchema } from "@/lib/reservation-schema";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { reservationMessage, whatsappUrl } from "@/lib/whatsapp";
 
 const valid = { name: "Ana Silva", phone: "+244 923 000 000", date: "2099-01-10", time: "20:00", guests: 4, notes: "" };
 
@@ -24,5 +24,17 @@ describe("Regras de reserva", () => {
   });
   it("o WhatsApp usa o número publicado +244 923 313 703", () => {
     expect(whatsappUrl()).toBe("https://wa.me/244923313703");
+  });
+  it("a mensagem de WhatsApp inclui os dados preenchidos pelo cliente", () => {
+    const msg = reservationMessage({ ...valid, notes: "Aniversário" });
+    expect(msg).toContain("Nome: Ana Silva");
+    expect(msg).toContain("Telefone: +244 923 000 000");
+    expect(msg).toContain("Data: 10/01/2099");
+    expect(msg).toContain("Hora: 20:00");
+    expect(msg).toContain("Pessoas: 4");
+    expect(msg).toContain("Observações: Aniversário");
+  });
+  it("omite as observações quando estão vazias", () => {
+    expect(reservationMessage({ ...valid, notes: "  " })).not.toContain("Observações");
   });
 });
