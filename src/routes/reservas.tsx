@@ -22,8 +22,8 @@ function ReservasPage() {
   return (
     <>
       <PageHero eyebrow="Reservas" title="Reserve a sua mesa" text="Preencha o pedido e entraremos em contacto para confirmar." image={images.interior} />
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.6fr]">
-        <div className="space-y-6 text-sm">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+        <div className="order-2 min-w-0 space-y-6 text-sm lg:order-1">
           <div>
             <p className="eyebrow">Morada</p>
             <p className="mt-2 text-foreground/85">{fullAddress}</p>
@@ -37,8 +37,15 @@ function ReservasPage() {
             <a href={`tel:${restaurant.phone.tel}`} className="mt-2 inline-block text-foreground/85 hover:text-primary">{restaurant.phone.display}</a>
             <PendingBadge show={!restaurant.phone.confirmed} />
           </div>
+          <div>
+            <p className="eyebrow">WhatsApp</p>
+            <p className="mt-2 text-foreground/85">{restaurant.phone.display}<PendingBadge show={!restaurant.whatsapp.confirmed} /></p>
+            <p className="mt-2 text-xs text-muted-foreground">O botão "Reservar por WhatsApp" abre uma conversa com os dados do formulário já escritos.</p>
+          </div>
         </div>
-        <ReservationForm />
+        <div className="order-1 min-w-0 lg:order-2">
+          <ReservationForm />
+        </div>
       </section>
     </>
   );

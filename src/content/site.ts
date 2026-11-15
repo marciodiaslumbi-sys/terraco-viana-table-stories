@@ -130,18 +130,39 @@ export const menuCategories: MenuCategory[] = [
 
 export type GalleryCategory = "Pratos" | "Espaço" | "Eventos";
 
-export const gallery: { src: string; alt: string; category: GalleryCategory }[] = [
-  { src: heroImg, alt: "Esplanada iluminada ao anoitecer", category: "Espaço" },
-  { src: angolanoImg, alt: "Prato tradicional angolano", category: "Pratos" },
-  { src: churrascoImg, alt: "Churrasco na brasa", category: "Pratos" },
-  { src: interiorImg, alt: "Sala interior com mesas postas", category: "Espaço" },
-  { src: portuguesImg, alt: "Prato da cozinha portuguesa", category: "Pratos" },
-  { src: eventosImg, alt: "Mesa preparada para uma celebração", category: "Eventos" },
-  { src: sobremesaImg, alt: "Sobremesas", category: "Pratos" },
-  { src: cozinhaImg, alt: "Empratamento na cozinha", category: "Espaço" },
-  { src: buffetImg, alt: "Buffet com variedade de pratos", category: "Eventos" },
-  { src: bebidasImg, alt: "Bebidas e cocktails", category: "Pratos" },
+export type GalleryImage = {
+  src: string;
+  alt: string;
+  category: GalleryCategory;
+  /** true = imagem ilustrativa (não é do restaurante). Fotografias reais: false. */
+  illustrative: boolean;
+};
+
+/**
+ * COMO ADICIONAR FOTOGRAFIAS REAIS
+ * 1. Coloque o ficheiro em src/assets (ex.: src/assets/galeria/esplanada.jpg), de preferência
+ *    em JPG com cerca de 1600 px no lado maior.
+ * 2. Importe-o no topo deste ficheiro: import esplanadaReal from "@/assets/galeria/esplanada.jpg";
+ * 3. Acrescente uma linha abaixo: { src: esplanadaReal, alt: "Descrição", category: "Espaço", illustrative: false }
+ * 4. Remova as imagens ilustrativas que já não fizerem falta.
+ * Qualquer formato (horizontal, vertical ou quadrado) é recortado automaticamente.
+ * Quando não restar nenhuma imagem ilustrativa, os avisos "imagem ilustrativa" desaparecem do site.
+ */
+export const gallery: GalleryImage[] = [
+  { src: heroImg, alt: "Esplanada iluminada ao anoitecer", category: "Espaço", illustrative: true },
+  { src: angolanoImg, alt: "Prato tradicional angolano", category: "Pratos", illustrative: true },
+  { src: churrascoImg, alt: "Churrasco na brasa", category: "Pratos", illustrative: true },
+  { src: interiorImg, alt: "Sala interior com mesas postas", category: "Espaço", illustrative: true },
+  { src: portuguesImg, alt: "Prato da cozinha portuguesa", category: "Pratos", illustrative: true },
+  { src: eventosImg, alt: "Mesa preparada para uma celebração", category: "Eventos", illustrative: true },
+  { src: sobremesaImg, alt: "Sobremesas", category: "Pratos", illustrative: true },
+  { src: cozinhaImg, alt: "Empratamento na cozinha", category: "Espaço", illustrative: true },
+  { src: buffetImg, alt: "Buffet com variedade de pratos", category: "Eventos", illustrative: true },
+  { src: bebidasImg, alt: "Bebidas e cocktails", category: "Pratos", illustrative: true },
 ];
+
+/** Há imagens ilustrativas no site? Usado para mostrar/esconder os avisos. */
+export const hasIllustrativeImages = gallery.some((g) => g.illustrative);
 
 export const events = {
   // Serviços a confirmar com o restaurante antes da publicação.

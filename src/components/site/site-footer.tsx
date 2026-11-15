@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin, Phone, Clock } from "lucide-react";
-import { navLinks, restaurant, fullAddress } from "@/content/site";
+import { navLinks, restaurant, fullAddress, hasIllustrativeImages } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { PendingBadge } from "./pending-badge";
 
@@ -71,7 +71,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-muted-foreground md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {restaurant.name}. Todos os direitos reservados.</p>
-          <p>Imagens ilustrativas — a substituir por fotografias reais do restaurante.</p>
+          {hasIllustrativeImages ? <p>Imagens ilustrativas — a substituir por fotografias reais do restaurante.</p> : null}
         </div>
       </div>
     </footer>

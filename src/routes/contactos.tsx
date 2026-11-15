@@ -26,10 +26,10 @@ function ContactosPage() {
   return (
     <>
       <PageHero eyebrow="Contactos" title="Venha visitar-nos" text={fullAddress} image={images.hero} />
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1fr_1.4fr]">
-        <div className="space-y-8">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:py-20">
+        <div className="min-w-0 space-y-8">
           <div className="flex gap-4">
-            <MapPin className="mt-1 h-5 w-5 text-primary" />
+            <MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" />
             <div>
               <p className="eyebrow">Morada</p>
               <p className="mt-2 text-lg">{restaurant.name}</p>
@@ -38,7 +38,7 @@ function ContactosPage() {
             </div>
           </div>
           <div className="flex gap-4">
-            <Phone className="mt-1 h-5 w-5 text-primary" />
+            <Phone className="mt-1 h-5 w-5 shrink-0 text-primary" />
             <div>
               <p className="eyebrow">Telefone</p>
               <a href={`tel:${restaurant.phone.tel}`} className="mt-2 inline-block text-lg hover:text-primary">{restaurant.phone.display}</a>
@@ -46,7 +46,7 @@ function ContactosPage() {
             </div>
           </div>
           <div className="flex gap-4">
-            <Clock className="mt-1 h-5 w-5 text-primary" />
+            <Clock className="mt-1 h-5 w-5 shrink-0 text-primary" />
             <div>
               <p className="eyebrow">Horário</p>
               <p className="mt-2 text-lg">{restaurant.hours.display}<PendingBadge show={!restaurant.hours.confirmed} /></p>
@@ -57,13 +57,16 @@ function ContactosPage() {
             <Button asChild variant="whatsapp" size="xl">
               <a href={whatsappUrl(`Olá, ${restaurant.name}!`)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
             </Button>
+            {!restaurant.whatsapp.confirmed ? (
+              <p className="-mt-1 text-center text-xs text-muted-foreground">Número de WhatsApp a confirmar pelo restaurante.</p>
+            ) : null}
             <Button asChild variant="goldOutline" size="xl">
               <a href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
             </Button>
             <Button asChild variant="link" className="text-xs uppercase tracking-[0.2em]"><Link to="/reservas">Reservar mesa</Link></Button>
           </div>
         </div>
-        <MapEmbed className="h-full min-h-[420px]" />
+        <MapEmbed className="h-full min-h-[320px] md:min-h-[420px]" />
       </section>
     </>
   );

@@ -59,7 +59,7 @@ function SobrePage() {
         </Reveal>
         <Reveal delay={120}>
           <SectionHeading align="left" eyebrow="Ambiente & experiência" title="Sem pressa, à boa maneira" text="Seja ao pequeno-almoço, num almoço de trabalho ou num jantar entre amigos, o Terraço é um espaço para estar bem — com uma cozinha generosa e um serviço próximo." />
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild variant="gold" size="xl">
               <Link to="/reservas">Reservar mesa</Link>
             </Button>
