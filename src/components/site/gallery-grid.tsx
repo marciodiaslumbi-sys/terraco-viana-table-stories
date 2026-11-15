@@ -57,6 +57,12 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
         </div>
       ) : null}
 
+      {items.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-primary/40 px-6 py-12 text-center text-sm text-muted-foreground">
+          Fotografias desta categoria em breve.
+        </p>
+      ) : null}
+
       <div className="columns-2 gap-3 md:columns-3 md:gap-4">
         {items.map((g, i) => (
           <Reveal key={g.src + filter} delay={(i % 3) * 80} className="mb-3 break-inside-avoid md:mb-4">
@@ -70,6 +76,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                 src={g.src}
                 alt={g.alt}
                 loading="lazy"
+                decoding="async"
                 className={cn(
                   "w-full object-cover transition-transform duration-700 group-hover:scale-105",
                   i % 3 === 1 ? "aspect-[4/5]" : "aspect-square",
@@ -77,7 +84,10 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
               />
               <span className="bg-card-overlay absolute inset-0 flex items-end p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                 <span className="text-left">
-                  <span className="eyebrow block text-[0.6rem]">{g.category}</span>
+                  <span className="eyebrow block text-[0.6rem]">
+                    {g.category}
+                    {g.illustrative ? " · Ilustrativa" : ""}
+                  </span>
                   <span className="mt-1 block font-display text-lg text-foreground">{g.alt}</span>
                 </span>
               </span>
@@ -91,10 +101,16 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
           <DialogTitle className="sr-only">{current?.alt ?? "Imagem"}</DialogTitle>
           {current ? (
             <div className="relative">
-              <img src={current.src} alt={current.alt} className="max-h-[78vh] w-full rounded-md object-contain" />
-              <div className="flex items-center justify-between gap-4 px-2 pt-3">
-                <p className="font-display text-xl">{current.alt}</p>
-                <div className="flex gap-2">
+              <img src={current.src} alt={current.alt} className="max-h-[70vh] w-full rounded-md object-contain sm:max-h-[78vh]" />
+              <div className="flex flex-col gap-3 px-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="font-display text-xl">{current.alt}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {open! + 1} / {items.length} · {current.category}
+                    {current.illustrative ? " · Imagem ilustrativa" : ""}
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-2 self-end sm:self-auto">
                   <button type="button" onClick={() => go(-1)} aria-label="Imagem anterior" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary">
                     <ChevronLeft className="h-5 w-5" />
                   </button>
