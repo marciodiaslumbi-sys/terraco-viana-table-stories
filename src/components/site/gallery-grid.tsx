@@ -106,7 +106,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                 <div className="min-w-0">
                   <p className="font-display text-xl">{current.alt}</p>
                   <p className="text-xs text-muted-foreground">
-                    {open! + 1} / {items.length} · {current.category}
+                    {(open ?? 0) + 1} / {items.length} · {current.category}
                     {current.illustrative ? " · Imagem ilustrativa" : ""}
                   </p>
                 </div>

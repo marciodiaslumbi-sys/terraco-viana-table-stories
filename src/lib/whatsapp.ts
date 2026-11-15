@@ -30,6 +30,6 @@ export function reservationMessage(r: ReservationMessageInput) {
     `Hora: ${r.time}`,
     `Pessoas: ${r.guests}`,
   ];
-  if (r.notes) lines.push(`Observações: ${r.notes}`);
+  if (r.notes && r.notes.trim()) lines.push(`Observações: ${r.notes.trim()}`);
   return lines.join("\n");
 }
