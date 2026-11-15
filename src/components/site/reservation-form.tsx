@@ -85,9 +85,11 @@ export function ReservationForm() {
     const data = validate();
     if (!data) return;
     const url = whatsappUrl(reservationMessage(data));
-    const win = window.open(url, "_blank", "noopener,noreferrer");
+    // Sem "noopener" nas opções para podermos detetar se a janela foi bloqueada.
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
     // Se o navegador bloquear a nova janela, abre na mesma página.
-    if (!win) window.location.href = url;
+    else window.location.href = url;
   }
 
   if (done) {
