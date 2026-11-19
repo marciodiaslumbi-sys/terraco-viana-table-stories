@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/page-hero";
 import { GalleryGrid } from "@/components/site/gallery-grid";
+import { ReserveCta } from "@/components/site/reserve-cta";
 import { hasIllustrativeImages, images } from "@/content/site";
 
 export const Route = createFileRoute("/galeria")({
@@ -21,9 +22,10 @@ function GaleriaPage() {
   return (
     <>
       <PageHero eyebrow="Galeria" title="Ambiente & sabores" text={hasIllustrativeImages ? "Imagens ilustrativas, a substituir por fotografias reais do restaurante." : "Pratos, espaço e momentos vividos no Terraço."} image={images.hero} />
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section className="mx-auto max-w-6xl px-6 pt-14 md:pt-20">
         <GalleryGrid />
       </section>
+      <ReserveCta title="Venha viver o Terraço" secondary={{ to: "/menu", label: "Ver o menu" }} />
     </>
   );
 }

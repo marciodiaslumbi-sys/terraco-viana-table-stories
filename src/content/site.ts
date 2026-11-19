@@ -44,8 +44,9 @@ export const restaurant = {
   whatsapp: { number: "244923313703", confirmed: false },
   hours: { display: "07h00 – 23h30", open: "07:00", close: "23:30", confirmed: false },
   mapsUrl: "https://maps.app.goo.gl/Aq57hacBgpEmeCbe7",
+  // Mapa centrado na morada (sem nome do restaurante, para não marcar outro "Terraço"), zoom de rua.
   mapEmbedUrl:
-    "https://www.google.com/maps?q=Terra%C3%A7o%2C%20Rua%20Monsenhor%20Mendes%20das%20Neves%2025%2C%20Viana%2C%20Luanda%2C%20Angola&output=embed",
+    "https://www.google.com/maps?q=Rua%20Monsenhor%20Mendes%20das%20Neves%2025%2C%20Viana%2C%20Luanda%2C%20Angola&z=16&output=embed",
 } as const;
 
 export const fullAddress = `${restaurant.address.street}, ${restaurant.address.area}, ${restaurant.address.city}, ${restaurant.address.country}`;
@@ -175,6 +176,12 @@ export const events = {
     { icon: "briefcase", title: "Reuniões", text: "Um espaço tranquilo para almoços e encontros de trabalho." },
     { icon: "sparkles", title: "Celebrações", text: "Noivados, batizados, reencontros — momentos especiais à mesa." },
     { icon: "building", title: "Eventos empresariais", text: "Jantares de equipa, confraternizações e receções de empresa." },
+  ],
+  // Passos genéricos do pedido — sem preços, capacidades ou condições (a confirmar com o restaurante).
+  steps: [
+    { title: "Fale connosco", text: "Envie-nos uma mensagem por WhatsApp ou ligue, com a data e o número de convidados." },
+    { title: "Combinamos os detalhes", text: "Definimos juntos o espaço, o menu e o que precisa para o seu momento." },
+    { title: "Celebre", text: "No dia, recebemos os seus convidados — só tem de aproveitar." },
   ],
 };
 

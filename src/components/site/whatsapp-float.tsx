@@ -9,9 +9,9 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar connosco no WhatsApp"
-      className="animate-pulse-ring fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-elegant transition-transform duration-300 hover:scale-110 md:bottom-8 md:right-8"
+      className="animate-pulse-ring fixed bottom-4 right-3 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-elegant transition-transform duration-300 hover:scale-110 md:bottom-8 md:right-8 md:h-14 md:w-14"
     >
-      <WhatsAppIcon className="h-7 w-7" />
+      <WhatsAppIcon className="h-6 w-6 md:h-7 md:w-7" />
     </a>
   );
 }

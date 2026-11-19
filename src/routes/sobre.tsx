@@ -24,7 +24,7 @@ function SobrePage() {
     <>
       <PageHero eyebrow="Sobre nós" title="O Terraço" text="Um lugar para receber, partilhar e celebrar em Viana." image={images.interior} />
 
-      <section className="mx-auto grid max-w-6xl gap-14 px-6 py-24 md:grid-cols-2 md:py-32">
+      <section className="section-pad mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2 md:gap-14">
         <Reveal>
           <SectionHeading align="left" eyebrow="A nossa história" title={about.title} />
           {about.provisional ? (
@@ -40,10 +40,10 @@ function SobrePage() {
         </Reveal>
       </section>
 
-      <section className="border-y border-border bg-card/50 py-24">
-        <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-3">
+      <section className="section-pad border-y border-border bg-card/50">
+        <div className="mx-auto grid max-w-6xl gap-4 px-6 md:grid-cols-3 md:gap-6">
           {about.pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 100} className="rounded-2xl border border-border bg-background p-8">
+            <Reveal key={p.title} delay={i * 100} className="rounded-2xl border border-border bg-background p-6 md:p-8">
               <p className="font-display text-5xl text-primary">0{i + 1}</p>
               <h3 className="mt-4 text-3xl">{p.title}</h3>
               <p className="mt-3 text-muted-foreground">{p.text}</p>
@@ -52,7 +52,7 @@ function SobrePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:grid-cols-2 md:py-32">
+      <section className="section-pad mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 md:gap-14">
         <Reveal className="grid grid-cols-2 gap-4">
           <img src={images.hero} alt="Esplanada ao anoitecer" loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover" />
           <img src={images.cozinha} alt="Cozinha" loading="lazy" className="mt-10 aspect-[3/4] w-full rounded-xl object-cover" />

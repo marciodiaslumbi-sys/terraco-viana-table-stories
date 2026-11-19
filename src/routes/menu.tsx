@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,6 +7,7 @@ import { Reveal } from "@/components/site/reveal";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
 import { images, menuCategories, restaurant } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -25,25 +27,17 @@ function MenuPage() {
   return (
     <>
       <PageHero eyebrow="Menu gastronómico" title="À mesa no Terraço" text="Cozinha angolana e portuguesa, churrasco, buffet, sobremesas e bebidas." image={images.churrasco} />
-      <nav className="sticky top-[68px] z-30 border-y border-border bg-background/90 backdrop-blur-md" aria-label="Categorias do menu">
-        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-6 py-3">
-          {menuCategories.map((c) => (
-            <a key={c.id} href={`#${c.id}`} className="shrink-0 rounded-full border border-border px-4 py-2 text-xs uppercase tracking-[0.18em] text-foreground/80 transition-colors hover:border-primary hover:text-primary">
-              {c.title}
-            </a>
-          ))}
-        </div>
-      </nav>
-      <div className="mx-auto max-w-6xl space-y-24 px-6 py-20">
+      <MenuCategoryNav />
+      <div className="mx-auto max-w-6xl space-y-16 px-6 py-14 md:space-y-24 md:py-20">
         {menuCategories.map((c) => (
-          <section key={c.id} id={c.id} className="grid scroll-mt-12 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <section key={c.id} id={c.id} className="grid scroll-mt-12 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-10">
             <Reveal>
-              <img src={c.image} alt={c.title} loading="lazy" width={1024} height={1024} className="aspect-square w-full rounded-2xl object-cover shadow-elegant" />
+              <img src={c.image} alt={c.title} loading="lazy" width={1024} height={1024} className="aspect-[16/9] w-full rounded-2xl object-cover shadow-elegant md:aspect-square" />
             </Reveal>
             <Reveal delay={100}>
               <h2 className="text-4xl md:text-5xl">{c.title}</h2>
               <div className="gold-rule mt-5" />
-              <p className="mt-5 text-muted-foreground">{c.description}</p>
+              <p className="mt-4 text-muted-foreground md:mt-5">{c.description}</p>
               {c.items.length > 0 ? (
                 <ul className="mt-8 space-y-6">
                   {c.items.map((it) => (
@@ -60,9 +54,9 @@ function MenuPage() {
                   ))}
                 </ul>
               ) : (
-                <div className="mt-8 rounded-xl border border-dashed border-primary/40 p-6">
+                <div className="mt-6 rounded-xl border border-dashed border-primary/40 p-5 md:mt-8 md:p-6">
                   <div className="flex gap-4">
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                    <div className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground sm:flex">
                       <ImageIcon className="h-6 w-6" />
                     </div>
                     <div>
@@ -85,5 +79,62 @@ function MenuPage() {
         </div>
       </div>
     </>
+  );
+}
+
+/** Barra de categorias fixa: destaca a categoria visível e mantém-na à vista ao deslizar. */
+function MenuCategoryNav() {
+  const [active, setActive] = useState<string>(menuCategories[0]?.id ?? "");
+  const scroller = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const sections = menuCategories
+      .map((c) => document.getElementById(c.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-140px 0px -55% 0px", threshold: 0 },
+    );
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const chip = scroller.current?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+    const box = scroller.current;
+    if (!chip || !box) return;
+    box.scrollTo({ left: chip.offsetLeft - box.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
+  }, [active]);
+
+  return (
+    <nav className="sticky top-[68px] z-30 border-y border-border bg-background/90 backdrop-blur-md" aria-label="Categorias do menu">
+      <div className="relative mx-auto max-w-6xl">
+        <div ref={scroller} className="scrollbar-none flex gap-2 overflow-x-auto px-6 py-3">
+          {menuCategories.map((c) => (
+            <a
+              key={c.id}
+              data-id={c.id}
+              href={`#${c.id}`}
+              aria-current={active === c.id ? "true" : undefined}
+              onClick={() => setActive(c.id)}
+              className={cn(
+                "shrink-0 rounded-full border px-4 py-2 text-xs uppercase tracking-[0.18em] transition-colors",
+                active === c.id
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-foreground/80 hover:border-primary hover:text-primary",
+              )}
+            >
+              {c.title}
+            </a>
+          ))}
+        </div>
+        {/* Indica que a barra desliza (telemóvel) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent lg:hidden" />
+      </div>
+    </nav>
   );
 }

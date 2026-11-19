@@ -7,7 +7,7 @@ import { PendingBadge } from "./pending-badge";
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3 md:gap-12 md:py-16">
         <div>
           <p className="font-display text-4xl">Terraço</p>
           <p className="mt-1 text-[0.6rem] uppercase tracking-[0.42em] text-primary">Restaurante · Viana · Luanda</p>
@@ -69,7 +69,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-muted-foreground md:flex-row md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 pb-20 pt-6 text-xs md:pb-6 text-muted-foreground md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {restaurant.name}. Todos os direitos reservados.</p>
           {hasIllustrativeImages ? <p>Imagens ilustrativas — a substituir por fotografias reais do restaurante.</p> : null}
         </div>

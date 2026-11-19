@@ -26,7 +26,7 @@ function ContactosPage() {
   return (
     <>
       <PageHero eyebrow="Contactos" title="Venha visitar-nos" text={fullAddress} image={images.hero} />
-      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:py-20">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 section-pad gap-10 px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="min-w-0 space-y-8">
           <div className="flex gap-4">
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" />

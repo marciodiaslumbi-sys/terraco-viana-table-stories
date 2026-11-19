@@ -1,6 +1,21 @@
-export function PageHero({ eyebrow, title, text, image }: { eyebrow: string; title: string; text?: string; image: string }) {
+import type { ReactNode } from "react";
+
+export function PageHero({
+  eyebrow,
+  title,
+  text,
+  image,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  text?: string;
+  image: string;
+  /** Conteúdo extra por baixo do texto (ex.: aviso "a confirmar"). */
+  children?: ReactNode;
+}) {
   return (
-    <section className="relative isolate flex min-h-[58vh] items-end overflow-hidden pb-16 pt-36 md:min-h-[64vh]">
+    <section className="relative isolate flex min-h-[52svh] items-end overflow-hidden pb-10 pt-32 md:min-h-[60vh] md:pb-16 md:pt-36">
       <img
         src={image}
         alt=""
@@ -14,9 +29,14 @@ export function PageHero({ eyebrow, title, text, image }: { eyebrow: string; tit
           {title}
         </h1>
         {text ? (
-          <p className="animate-fade-up mt-6 max-w-xl text-lg text-foreground/80" style={{ animationDelay: "240ms" }}>
+          <p className="animate-fade-up mt-5 max-w-xl text-base text-foreground/80 md:mt-6 md:text-lg" style={{ animationDelay: "240ms" }}>
             {text}
           </p>
+        ) : null}
+        {children ? (
+          <div className="animate-fade-up mt-6" style={{ animationDelay: "320ms" }}>
+            {children}
+          </div>
         ) : null}
       </div>
     </section>

@@ -5,7 +5,8 @@ import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { GalleryGrid } from "@/components/site/gallery-grid";
 import { PendingBadge } from "@/components/site/pending-badge";
-import { about, events, fullAddress, images, menuCategories, restaurant } from "@/content/site";
+import { ReserveCta } from "@/components/site/reserve-cta";
+import { about, events, images, menuCategories, restaurant } from "@/content/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,7 +47,7 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+      <section className="relative isolate flex min-h-[90svh] items-center overflow-hidden md:min-h-[100svh]">
         <img
           src={images.hero}
           alt="Esplanada do restaurante iluminada ao anoitecer"
@@ -88,8 +89,17 @@ function Index() {
         </div>
       </section>
 
+      {/* Informações rápidas — telemóvel e tablet (no computador aparecem sobre a imagem) */}
+      <section className="border-b border-border bg-card md:hidden" aria-label="Informações do restaurante">
+        <div className="mx-auto grid max-w-6xl divide-y divide-border px-2 text-sm">
+          <InfoItem icon={<MapPin className="h-4 w-4" />} label="Morada" value={`${restaurant.address.street}, ${restaurant.address.area}`} href={restaurant.mapsUrl} external />
+          <InfoItem icon={<Clock className="h-4 w-4" />} label="Horário" value={restaurant.hours.display} pending={!restaurant.hours.confirmed} />
+          <InfoItem icon={<Phone className="h-4 w-4" />} label="Telefone" value={restaurant.phone.display} href={`tel:${restaurant.phone.tel}`} pending={!restaurant.phone.confirmed} />
+        </div>
+      </section>
+
       {/* Sobre */}
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:grid-cols-2 md:py-32">
+      <section className="section-pad mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:gap-14">
         <Reveal className="relative">
           <img src={images.interior} alt="Sala do restaurante" width={1024} height={1280} loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover shadow-elegant" />
           <img src={images.cozinha} alt="Empratamento na cozinha" width={1024} height={1280} loading="lazy" className="absolute -bottom-10 -right-4 hidden aspect-[4/5] w-2/5 rounded-xl border-4 border-background object-cover shadow-gold md:block" />
@@ -106,12 +116,12 @@ function Index() {
       </section>
 
       {/* Menu categorias */}
-      <section className="border-y border-border bg-card/50 py-24 md:py-32">
+      <section className="section-pad border-y border-border bg-card/50">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
             <SectionHeading eyebrow="Menu gastronómico" title="Da brasa à sobremesa" text="Seis caminhos para descobrir a nossa cozinha." />
           </Reveal>
-          <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+          <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
             {menuCategories.map((c, i) => (
               <Reveal key={c.id} delay={(i % 3) * 90}>
                 <Link
@@ -136,11 +146,11 @@ function Index() {
       </section>
 
       {/* Galeria */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+      <section className="section-pad mx-auto max-w-6xl px-6">
         <Reveal>
           <SectionHeading eyebrow="Galeria" title="Ambiente & sabores" />
         </Reveal>
-        <div className="mt-14">
+        <div className="mt-12">
           <GalleryGrid limit={6} showFilters={false} />
         </div>
         <div className="mt-10 text-center">
@@ -151,12 +161,12 @@ function Index() {
       </section>
 
       {/* Eventos */}
-      <section className="relative isolate overflow-hidden py-28 md:py-36">
+      <section className="section-pad relative isolate overflow-hidden">
         <img src={images.eventos} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-background/80" />
         <Reveal className="mx-auto max-w-3xl px-6 text-center">
           <p className="eyebrow">Eventos</p>
-          <h2 className="mt-4 text-5xl md:text-6xl">{events.title}</h2>
+          <h2 className="mt-4 text-4xl md:text-6xl">{events.title}</h2>
           <p className="mx-auto mt-6 max-w-xl text-foreground/80">{events.intro}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {events.services.map((s) => (
@@ -165,39 +175,23 @@ function Index() {
               </span>
             ))}
           </div>
-          <Button asChild variant="gold" size="xl" className="mt-10">
+          <Button asChild variant="gold" size="xl" className="mt-8">
             <Link to="/eventos">Planear um evento</Link>
           </Button>
         </Reveal>
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <Reveal className="grid items-center gap-10 rounded-3xl border border-border bg-card p-8 md:grid-cols-[1.4fr_1fr] md:p-14">
-          <div>
-            <p className="eyebrow">Reservas</p>
-            <h2 className="mt-4 text-4xl md:text-5xl">A sua mesa espera por si</h2>
-            <p className="mt-4 text-muted-foreground">{fullAddress}</p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <Button asChild variant="gold" size="xl">
-              <Link to="/reservas">Reservar mesa</Link>
-            </Button>
-            <Button asChild variant="goldOutline" size="xl">
-              <Link to="/contactos">Como chegar</Link>
-            </Button>
-          </div>
-        </Reveal>
-      </section>
+      <ReserveCta />
     </>
   );
 }
 
-function InfoItem({ icon, label, value, href, pending }: { icon: React.ReactNode; label: string; value: string; href?: string; pending?: boolean }) {
+function InfoItem({ icon, label, value, href, pending, external }: { icon: React.ReactNode; label: string; value: string; href?: string; pending?: boolean; external?: boolean }) {
   const content = (
     <>
-      <span className="text-primary">{icon}</span>
-      <span>
+      <span className="shrink-0 text-primary">{icon}</span>
+      <span className="min-w-0">
         <span className="block text-[0.6rem] uppercase tracking-[0.25em] text-muted-foreground">{label}</span>
         <span className="text-foreground">{value}</span>
         <PendingBadge show={!!pending} />
@@ -205,8 +199,8 @@ function InfoItem({ icon, label, value, href, pending }: { icon: React.ReactNode
     </>
   );
   return href ? (
-    <a href={href} className="flex items-center gap-3 px-6 py-5 transition-colors hover:text-primary">{content}</a>
+    <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex items-center gap-3 px-4 py-4 transition-colors hover:text-primary md:px-6 md:py-5">{content}</a>
   ) : (
-    <div className="flex items-center gap-3 px-6 py-5">{content}</div>
+    <div className="flex items-center gap-3 px-4 py-4 md:px-6 md:py-5">{content}</div>
   );
 }
