@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - All editable site content (contacts, hours, menu, gallery) lives in `src/content/site.ts`; pages read from it so the owner edits one file.
 - Gallery images carry an `illustrative` flag; "imagem ilustrativa" notices derive from it, so swapping in real photos needs no page edits.
+- Page sections use the `section-pad` utility for vertical spacing and end with the shared `ReserveCta`, so spacing and the closing booking call stay consistent across pages.
