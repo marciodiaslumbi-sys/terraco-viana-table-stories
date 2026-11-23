@@ -10,16 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactosRouteImport } from './routes/contactos'
 import { Route as EventosRouteImport } from './routes/eventos'
 import { Route as GaleriaRouteImport } from './routes/galeria'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as ReservasRouteImport } from './routes/reservas'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as AuthenticatedProprietarioRouteImport } from './routes/_authenticated/proprietario'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactosRoute = ContactosRouteImport.update({
@@ -52,67 +64,89 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedProprietarioRoute =
+  AuthenticatedProprietarioRouteImport.update({
+    id: '/proprietario',
+    path: '/proprietario',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/contactos': typeof ContactosRoute
   '/eventos': typeof EventosRoute
   '/galeria': typeof GaleriaRoute
   '/menu': typeof MenuRoute
   '/reservas': typeof ReservasRoute
   '/sobre': typeof SobreRoute
+  '/proprietario': typeof AuthenticatedProprietarioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/contactos': typeof ContactosRoute
   '/eventos': typeof EventosRoute
   '/galeria': typeof GaleriaRoute
   '/menu': typeof MenuRoute
   '/reservas': typeof ReservasRoute
   '/sobre': typeof SobreRoute
+  '/proprietario': typeof AuthenticatedProprietarioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/contactos': typeof ContactosRoute
   '/eventos': typeof EventosRoute
   '/galeria': typeof GaleriaRoute
   '/menu': typeof MenuRoute
   '/reservas': typeof ReservasRoute
   '/sobre': typeof SobreRoute
+  '/_authenticated/proprietario': typeof AuthenticatedProprietarioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/contactos'
     | '/eventos'
     | '/galeria'
     | '/menu'
     | '/reservas'
     | '/sobre'
+    | '/proprietario'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/contactos'
     | '/eventos'
     | '/galeria'
     | '/menu'
     | '/reservas'
     | '/sobre'
+    | '/proprietario'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/contactos'
     | '/eventos'
     | '/galeria'
     | '/menu'
     | '/reservas'
     | '/sobre'
+    | '/_authenticated/proprietario'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   ContactosRoute: typeof ContactosRoute
   EventosRoute: typeof EventosRoute
   GaleriaRoute: typeof GaleriaRoute
@@ -128,6 +162,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contactos': {
@@ -172,11 +220,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/proprietario': {
+      id: '/_authenticated/proprietario'
+      path: '/proprietario'
+      fullPath: '/proprietario'
+      preLoaderRoute: typeof AuthenticatedProprietarioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedProprietarioRoute: typeof AuthenticatedProprietarioRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedProprietarioRoute: AuthenticatedProprietarioRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   ContactosRoute: ContactosRoute,
   EventosRoute: EventosRoute,
   GaleriaRoute: GaleriaRoute,

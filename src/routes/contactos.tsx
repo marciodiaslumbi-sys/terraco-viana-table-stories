@@ -34,14 +34,14 @@ function ContactosPage() {
               <p className="eyebrow">Morada</p>
               <p className="mt-2 text-lg">{restaurant.name}</p>
               <p className="text-foreground/80">{restaurant.address.street}</p>
-              <p className="text-foreground/80">{restaurant.address.area}, {restaurant.address.city}, {restaurant.address.country}</p>
+              <p className="text-foreground/80">{restaurant.address.area}, {restaurant.address.city}, {restaurant.address.country}<PendingBadge show={!restaurant.address.confirmed} /></p>
             </div>
           </div>
           <div className="flex gap-4">
             <Phone className="mt-1 h-5 w-5 shrink-0 text-primary" />
             <div>
               <p className="eyebrow">Telefone</p>
-              <a href={`tel:${restaurant.phone.tel}`} className="mt-2 inline-block text-lg hover:text-primary">{restaurant.phone.display}</a>
+              {restaurant.phone.confirmed ? <a href={`tel:${restaurant.phone.tel}`} className="mt-2 inline-block text-lg hover:text-primary">{restaurant.phone.display}</a> : <p className="mt-2 inline-block text-lg">{restaurant.phone.display}</p>}
               <PendingBadge show={!restaurant.phone.confirmed} />
             </div>
           </div>
@@ -53,12 +53,12 @@ function ContactosPage() {
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <Button asChild variant="gold" size="xl"><a href={`tel:${restaurant.phone.tel}`}>Ligar agora</a></Button>
-            <Button asChild variant="whatsapp" size="xl">
+            {restaurant.phone.confirmed ? <Button asChild variant="gold" size="xl"><a href={`tel:${restaurant.phone.tel}`}>Ligar agora</a></Button> : null}
+            {restaurant.whatsapp.confirmed ? <Button asChild variant="whatsapp" size="xl">
               <a href={whatsappUrl(`Olá, ${restaurant.name}!`)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="h-4 w-4" /> WhatsApp</a>
-            </Button>
+            </Button> : null}
             {!restaurant.whatsapp.confirmed ? (
-              <p className="-mt-1 text-center text-xs text-muted-foreground">Número de WhatsApp a confirmar pelo restaurante.</p>
+              <p className="-mt-1 text-center text-xs text-muted-foreground">Telefone e WhatsApp aguardam confirmação. Pode enviar um pedido pelo formulário de reservas.</p>
             ) : null}
             <Button asChild variant="goldOutline" size="xl">
               <a href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
@@ -66,7 +66,7 @@ function ContactosPage() {
             <Button asChild variant="link" className="text-xs uppercase tracking-[0.2em]"><Link to="/reservas">Reservar mesa</Link></Button>
           </div>
         </div>
-        <MapEmbed className="h-full min-h-[320px] md:min-h-[420px]" />
+        <div><MapEmbed className="h-full min-h-[320px] md:min-h-[420px]" /><p className="mt-3 text-xs text-muted-foreground">Mapa baseado na morada publicada. O ponto exato e a morada aguardam confirmação pelo proprietário.</p></div>
       </section>
     </>
   );

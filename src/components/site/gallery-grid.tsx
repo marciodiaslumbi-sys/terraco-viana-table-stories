@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { PhotoPanel } from "./photo-panel";
 import { gallery, type GalleryCategory } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
@@ -38,7 +40,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
       {showFilters ? (
         <div className="mb-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filtrar galeria">
           {filters.map((f) => (
-            <button
+            <Button variant="ghost"
               key={f}
               type="button"
               role="tab"
@@ -52,24 +54,22 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
               )}
             >
               {f}
-            </button>
+            </Button>
           ))}
         </div>
       ) : null}
 
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-primary/40 px-6 py-12 text-center text-sm text-muted-foreground">
-          Fotografias desta categoria em breve.
-        </p>
+        <PhotoPanel alt={filter === "Todas" ? "Galeria do Restaurante Terraço" : filter} className="min-h-56 rounded-lg md:min-h-72" />
       ) : null}
 
       <div className="columns-2 gap-3 md:columns-3 md:gap-4">
         {items.map((g, i) => (
           <Reveal key={g.src + filter} delay={(i % 3) * 80} className="mb-3 break-inside-avoid md:mb-4">
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={() => setOpen(i)}
-              className="group relative block w-full overflow-hidden rounded-lg"
+              className="group relative block h-auto w-full overflow-hidden rounded-lg p-0"
               aria-label={`Ampliar: ${g.alt}`}
             >
               <img
@@ -91,7 +91,7 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                   <span className="mt-1 block font-display text-lg text-foreground">{g.alt}</span>
                 </span>
               </span>
-            </button>
+            </Button>
           </Reveal>
         ))}
       </div>
@@ -111,15 +111,15 @@ export function GalleryGrid({ limit, showFilters = true }: { limit?: number; sho
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-2 self-end sm:self-auto">
-                  <button type="button" onClick={() => go(-1)} aria-label="Imagem anterior" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary">
+                  <Button variant="ghost" type="button" onClick={() => go(-1)} aria-label="Imagem anterior" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary">
                     <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button type="button" onClick={() => go(1)} aria-label="Imagem seguinte" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary">
+                  </Button>
+                  <Button variant="ghost" type="button" onClick={() => go(1)} aria-label="Imagem seguinte" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary">
                     <ChevronRight className="h-5 w-5" />
-                  </button>
-                  <button type="button" onClick={() => setOpen(null)} aria-label="Fechar" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary">
+                  </Button>
+                  <Button variant="ghost" type="button" onClick={() => setOpen(null)} aria-label="Fechar" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-primary hover:text-primary">
                     <X className="h-5 w-5" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

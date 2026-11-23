@@ -3,28 +3,10 @@
  * Altere textos, contactos, pratos e imagens aqui — todas as páginas leem deste ficheiro.
  * Campos com `confirmed: false` mostram a etiqueta "a confirmar" no site.
  */
-import heroImg from "@/assets/hero-terraco.jpg";
-import angolanoImg from "@/assets/prato-angolano.jpg";
-import portuguesImg from "@/assets/prato-portugues.jpg";
-import churrascoImg from "@/assets/churrasco.jpg";
-import buffetImg from "@/assets/buffet.jpg";
-import sobremesaImg from "@/assets/sobremesa.jpg";
-import bebidasImg from "@/assets/bebidas.jpg";
-import interiorImg from "@/assets/interior.jpg";
-import eventosImg from "@/assets/eventos.jpg";
-import cozinhaImg from "@/assets/cozinha.jpg";
-
-export const images = {
-  hero: heroImg,
-  angolano: angolanoImg,
-  portugues: portuguesImg,
-  churrasco: churrascoImg,
-  buffet: buffetImg,
-  sobremesa: sobremesaImg,
-  bebidas: bebidasImg,
-  interior: interiorImg,
-  eventos: eventosImg,
-  cozinha: cozinhaImg,
+// Apenas URLs de fotografias reais oficiais e autorizadas. Sem fotografia: null.
+export const images: Record<"hero" | "angolano" | "portugues" | "churrasco" | "buffet" | "sobremesa" | "bebidas" | "interior" | "eventos" | "cozinha", string | null> = {
+  hero: null, angolano: null, portugues: null, churrasco: null, buffet: null,
+  sobremesa: null, bebidas: null, interior: null, eventos: null, cozinha: null,
 };
 
 export const restaurant = {
@@ -32,9 +14,10 @@ export const restaurant = {
   shortName: "Terraço",
   tagline: "Sabores com alma, servidos com elegância.",
   intro:
-    "Um espaço em Viana pensado para partilhar boa comida, boa companhia e momentos que ficam na memória.",
+    "Restaurante Terraço, em Viana, Luanda. Consulte as informações disponíveis e envie o seu pedido de reserva.",
   address: {
     street: "Rua Monsenhor Mendes das Neves, n.º 25",
+    confirmed: false,
     area: "Viana",
     city: "Luanda",
     country: "Angola",
@@ -52,18 +35,17 @@ export const restaurant = {
 export const fullAddress = `${restaurant.address.street}, ${restaurant.address.area}, ${restaurant.address.city}, ${restaurant.address.country}`;
 
 export const about = {
-  // Texto provisório: substituir pela história real quando confirmada pelo proprietário.
   provisional: true,
-  title: "Uma mesa onde Angola e Portugal se encontram",
+  title: "Restaurante Terraço, em Viana",
   paragraphs: [
-    "O Restaurante Terraço nasce da vontade de receber bem. Em Viana, Luanda, abrimos as portas a quem procura uma refeição cuidada, um ambiente acolhedor e um serviço atento.",
-    "A nossa cozinha inspira-se nos sabores angolanos e portugueses, no churrasco feito com paciência e na generosidade de uma mesa partilhada.",
-    "Do pequeno-almoço ao jantar, cada visita é uma oportunidade para estar à vontade — em família, entre amigos ou em trabalho.",
+    "O Restaurante Terraço está localizado em Viana, Luanda, Angola.",
+    "A história, o conceito gastronómico e as características do espaço aguardam confirmação pelo proprietário.",
+    "As fotografias oficiais e a carta serão acrescentadas após autorização do restaurante.",
   ],
   pillars: [
-    { title: "Sabores autênticos", text: "Receitas com raiz, preparadas com respeito pelo produto." },
-    { title: "Ambiente acolhedor", text: "Um espaço para conversar sem pressa e celebrar." },
-    { title: "Serviço atento", text: "Receber bem é a nossa forma de estar." },
+    { title: "Identidade gastronómica", text: "Informação a confirmar pelo restaurante." },
+    { title: "O espaço", text: "Apresentação e fotografias oficiais a adicionar." },
+    { title: "A experiência", text: "Serviços e características a confirmar." },
   ],
 };
 
@@ -79,7 +61,7 @@ export type MenuCategory = {
   id: string;
   title: string;
   description: string;
-  image: string;
+  image: string | null;
   /** Adicionar apenas pratos e preços confirmados pelo restaurante. */
   items: MenuItem[];
 };
@@ -88,43 +70,43 @@ export const menuCategories: MenuCategory[] = [
   {
     id: "angolanos",
     title: "Pratos angolanos",
-    description: "Tradição angolana servida à mesa, com o sabor de casa.",
-    image: angolanoImg,
+    description: "Categoria provisória — disponibilidade a confirmar.",
+    image: images.angolano,
     items: [],
   },
   {
     id: "portugueses",
     title: "Pratos portugueses",
-    description: "Clássicos da cozinha portuguesa, simples e generosos.",
-    image: portuguesImg,
+    description: "Categoria provisória — disponibilidade a confirmar.",
+    image: images.portugues,
     items: [],
   },
   {
     id: "churrasco",
     title: "Churrasco",
-    description: "Carnes grelhadas na brasa, para partilhar.",
-    image: churrascoImg,
+    description: "Categoria provisória — disponibilidade a confirmar.",
+    image: images.churrasco,
     items: [],
   },
   {
     id: "buffet",
     title: "Buffet",
-    description: "Variedade à escolha, ideal para grupos e famílias.",
-    image: buffetImg,
+    description: "Categoria provisória — disponibilidade a confirmar.",
+    image: images.buffet,
     items: [],
   },
   {
     id: "sobremesas",
     title: "Sobremesas",
-    description: "O doce final que toda a boa refeição merece.",
-    image: sobremesaImg,
+    description: "Categoria provisória — disponibilidade a confirmar.",
+    image: images.sobremesa,
     items: [],
   },
   {
     id: "bebidas",
     title: "Bebidas",
-    description: "Sumos, vinhos, cocktails e bebidas para acompanhar.",
-    image: bebidasImg,
+    description: "Categoria provisória — disponibilidade a confirmar.",
+    image: images.bebidas,
     items: [],
   },
 ];
@@ -139,49 +121,23 @@ export type GalleryImage = {
   illustrative: boolean;
 };
 
-/**
- * COMO ADICIONAR FOTOGRAFIAS REAIS
- * 1. Coloque o ficheiro em src/assets (ex.: src/assets/galeria/esplanada.jpg), de preferência
- *    em JPG com cerca de 1600 px no lado maior.
- * 2. Importe-o no topo deste ficheiro: import esplanadaReal from "@/assets/galeria/esplanada.jpg";
- * 3. Acrescente uma linha abaixo: { src: esplanadaReal, alt: "Descrição", category: "Espaço", illustrative: false }
- * 4. Remova as imagens ilustrativas que já não fizerem falta.
- * Qualquer formato (horizontal, vertical ou quadrado) é recortado automaticamente.
- * Quando não restar nenhuma imagem ilustrativa, os avisos "imagem ilustrativa" desaparecem do site.
+/** Adicionar apenas fotografias oficiais autorizadas, através dos respetivos asset pointers.
+ * Fotografias reais: illustrative: false. Não adicionar imagens de IA ou de outros restaurantes.
  */
-export const gallery: GalleryImage[] = [
-  { src: heroImg, alt: "Esplanada iluminada ao anoitecer", category: "Espaço", illustrative: true },
-  { src: angolanoImg, alt: "Prato tradicional angolano", category: "Pratos", illustrative: true },
-  { src: churrascoImg, alt: "Churrasco na brasa", category: "Pratos", illustrative: true },
-  { src: interiorImg, alt: "Sala interior com mesas postas", category: "Espaço", illustrative: true },
-  { src: portuguesImg, alt: "Prato da cozinha portuguesa", category: "Pratos", illustrative: true },
-  { src: eventosImg, alt: "Mesa preparada para uma celebração", category: "Eventos", illustrative: true },
-  { src: sobremesaImg, alt: "Sobremesas", category: "Pratos", illustrative: true },
-  { src: cozinhaImg, alt: "Empratamento na cozinha", category: "Espaço", illustrative: true },
-  { src: buffetImg, alt: "Buffet com variedade de pratos", category: "Eventos", illustrative: true },
-  { src: bebidasImg, alt: "Bebidas e cocktails", category: "Pratos", illustrative: true },
-];
+export const gallery: GalleryImage[] = [];
 
 /** Há imagens ilustrativas no site? Usado para mostrar/esconder os avisos. */
 export const hasIllustrativeImages = gallery.some((g) => g.illustrative);
 
 export const events = {
-  // Serviços a confirmar com o restaurante antes da publicação.
   confirmed: false,
-  title: "Celebre connosco",
-  intro:
-    "Do jantar íntimo ao encontro de empresa, ajudamos a preparar o seu momento. Fale connosco para conhecer as condições.",
-  services: [
-    { icon: "cake", title: "Aniversários", text: "Celebre mais um ano rodeado de quem mais gosta, com boa mesa e ambiente festivo." },
-    { icon: "briefcase", title: "Reuniões", text: "Um espaço tranquilo para almoços e encontros de trabalho." },
-    { icon: "sparkles", title: "Celebrações", text: "Noivados, batizados, reencontros — momentos especiais à mesa." },
-    { icon: "building", title: "Eventos empresariais", text: "Jantares de equipa, confraternizações e receções de empresa." },
-  ],
-  // Passos genéricos do pedido — sem preços, capacidades ou condições (a confirmar com o restaurante).
+  title: "Eventos no Terraço",
+  intro: "A disponibilidade de eventos e as condições de utilização do espaço aguardam confirmação pelo restaurante.",
+  services: [] as { icon: "cake" | "briefcase" | "sparkles" | "building"; title: string; text: string }[],
   steps: [
-    { title: "Fale connosco", text: "Envie-nos uma mensagem por WhatsApp ou ligue, com a data e o número de convidados." },
-    { title: "Combinamos os detalhes", text: "Definimos juntos o espaço, o menu e o que precisa para o seu momento." },
-    { title: "Celebre", text: "No dia, recebemos os seus convidados — só tem de aproveitar." },
+    { title: "Indique o seu interesse", text: "No pedido de reserva, indique a data e as suas observações." },
+    { title: "Aguarde a resposta", text: "O pedido fica pendente de análise pelo restaurante." },
+    { title: "Confirme as condições", text: "Não considere o evento marcado sem confirmação expressa do restaurante." },
   ],
 };
 

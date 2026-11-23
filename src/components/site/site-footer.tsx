@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin, Phone, Clock } from "lucide-react";
-import { navLinks, restaurant, fullAddress, hasIllustrativeImages } from "@/content/site";
+import { navLinks, restaurant, fullAddress, gallery } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { PendingBadge } from "./pending-badge";
 
-export function SiteFooter() {
+export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3 md:gap-12 md:py-16">
@@ -28,6 +28,7 @@ export function SiteFooter() {
                 Reservas
               </Link>
             </li>
+            <li><Link to={signedIn ? "/proprietario" : "/auth"} className="text-muted-foreground hover:text-primary">{signedIn ? "Área privada" : "Proprietário"}</Link></li>
           </ul>
         </div>
         <div>
@@ -36,15 +37,13 @@ export function SiteFooter() {
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <a href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                {fullAddress}
+                {fullAddress}<PendingBadge show={!restaurant.address.confirmed} />
               </a>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <span>
-                <a href={`tel:${restaurant.phone.tel}`} className="hover:text-primary">
-                  {restaurant.phone.display}
-                </a>
+                {restaurant.phone.confirmed ? <a href={`tel:${restaurant.phone.tel}`} className="hover:text-primary">{restaurant.phone.display}</a> : restaurant.phone.display}
                 <PendingBadge show={!restaurant.phone.confirmed} />
               </span>
             </li>
@@ -56,14 +55,14 @@ export function SiteFooter() {
               </span>
             </li>
             <li>
-              <a
+              {restaurant.whatsapp.confirmed ? <a
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block text-primary underline-offset-4 hover:underline"
               >
                 Escrever no WhatsApp
-              </a>
+              </a> : <span className="text-muted-foreground">WhatsApp a confirmar</span>}
             </li>
           </ul>
         </div>
@@ -71,7 +70,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 pb-20 pt-6 text-xs md:pb-6 text-muted-foreground md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {restaurant.name}. Todos os direitos reservados.</p>
-          {hasIllustrativeImages ? <p>Imagens ilustrativas — a substituir por fotografias reais do restaurante.</p> : null}
+          {gallery.length === 0 ? <p>Fotografias oficiais a adicionar.</p> : null}
         </div>
       </div>
     </footer>

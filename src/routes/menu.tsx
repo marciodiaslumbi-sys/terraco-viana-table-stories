@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PhotoPanel } from "@/components/site/photo-panel";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { WhatsAppIcon } from "@/components/site/whatsapp-icon";
@@ -13,9 +14,9 @@ export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
       { title: "Menu — Restaurante Terraço, Viana" },
-      { name: "description", content: "Menu do Restaurante Terraço: pratos angolanos e portugueses, churrasco, buffet, sobremesas e bebidas." },
+      { name: "description", content: "Carta do Restaurante Terraço em Viana. Categorias provisórias; pratos, disponibilidade e preços a confirmar." },
       { property: "og:title", content: "Menu gastronómico — Restaurante Terraço" },
-      { property: "og:description", content: "Pratos angolanos e portugueses, churrasco, buffet, sobremesas e bebidas." },
+      { property: "og:description", content: "Pratos e preços a publicar após confirmação pelo restaurante." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,13 +27,13 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   return (
     <>
-      <PageHero eyebrow="Menu gastronómico" title="À mesa no Terraço" text="Cozinha angolana e portuguesa, churrasco, buffet, sobremesas e bebidas." image={images.churrasco} />
+      <PageHero eyebrow="Menu gastronómico" title="À mesa no Terraço" text="Pratos e preços serão publicados após confirmação pelo restaurante." image={images.churrasco} />
       <MenuCategoryNav />
       <div className="mx-auto max-w-6xl space-y-16 px-6 py-14 md:space-y-24 md:py-20">
         {menuCategories.map((c) => (
           <section key={c.id} id={c.id} className="grid scroll-mt-12 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-10">
             <Reveal>
-              <img src={c.image} alt={c.title} loading="lazy" width={1024} height={1024} className="aspect-[16/9] w-full rounded-2xl object-cover shadow-elegant md:aspect-square" />
+              <PhotoPanel src={c.image} alt={c.title} className="aspect-[16/9] rounded-lg md:aspect-[4/3]" />
             </Reveal>
             <Reveal delay={100}>
               <h2 className="text-4xl md:text-5xl">{c.title}</h2>
@@ -43,8 +44,8 @@ function MenuPage() {
                   {c.items.map((it) => (
                     <li key={it.name} className="flex gap-4 border-b border-border pb-6">
                       {it.image ? <img src={it.image} alt={it.name} loading="lazy" className="h-20 w-20 shrink-0 rounded-lg object-cover" /> : null}
-                      <div className="flex-1">
-                        <div className="flex items-baseline justify-between gap-4">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-4">
                           <h3 className="text-2xl">{it.name}</h3>
                           {it.price ? <span className="font-display text-xl text-primary">{it.price}</span> : null}
                         </div>
@@ -64,11 +65,11 @@ function MenuPage() {
                       <p className="mt-1 text-sm text-muted-foreground">Os pratos, descrições e preços desta categoria serão publicados após confirmação pelo restaurante.</p>
                     </div>
                   </div>
-                  <Button asChild variant="whatsapp" size="sm" className="mt-5 rounded-full px-5">
+                  {restaurant.whatsapp.confirmed ? <Button asChild variant="whatsapp" size="sm" className="mt-5 rounded-full px-5">
                     <a href={whatsappUrl(`Olá, ${restaurant.name}! Gostaria de conhecer as opções de ${c.title.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">
                       <WhatsAppIcon className="h-4 w-4" /> Pedir informações
                     </a>
-                  </Button>
+                  </Button> : null}
                 </div>
               )}
             </Reveal>

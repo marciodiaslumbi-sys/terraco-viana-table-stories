@@ -3,6 +3,7 @@ import { restaurant } from "@/content/site";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
 export function WhatsAppFloat() {
+  if (!restaurant.whatsapp.confirmed) return null;
   return (
     <a
       href={whatsappUrl(`Olá, ${restaurant.name}! Gostaria de obter mais informações.`)}

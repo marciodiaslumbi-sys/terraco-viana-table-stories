@@ -1,5 +1,13 @@
 # Roadmap
 
+## Finalização comercial
+- [ ] Retirar imagens artificiais e informações comerciais não confirmadas.
+- [ ] Implementar consulta privada e atualização de estado das reservas.
+- [ ] Rever páginas, contactos, SEO e apresentação em diferentes ecrãs.
+- [ ] Testar reservas e permissões e preparar relatório de entrega.
+- [ ] Fotografias reais autorizadas — aguarda envio ou canal oficial.
+- [ ] Autorizar conta do proprietário — aguarda email.
+
 - [x] Fase 1: Auditoria completa
 - [x] Investigar janela "Ative sua licença" (não existe no projeto — extensão do navegador)
 - [x] Apresentar diagnóstico + prompts (plano aprovado)

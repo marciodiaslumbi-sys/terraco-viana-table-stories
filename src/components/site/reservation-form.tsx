@@ -64,6 +64,7 @@ export function ReservationForm() {
     e.preventDefault();
     const data = validate();
     if (!data) return;
+    if (submitting) return;
     setSubmitting(true);
     try {
       await send({ data });
@@ -82,6 +83,7 @@ export function ReservationForm() {
   }
 
   function sendWhatsApp() {
+    if (!restaurant.whatsapp.confirmed) return;
     const data = validate();
     if (!data) return;
     const url = whatsappUrl(reservationMessage(data));
@@ -133,11 +135,11 @@ export function ReservationForm() {
         </dl>
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button asChild variant="whatsapp" size="xl">
+          {restaurant.whatsapp.confirmed ? <Button asChild variant="whatsapp" size="xl">
             <a href={whatsappUrl(msg)} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="h-4 w-4" /> Enviar também por WhatsApp
             </a>
-          </Button>
+          </Button> : null}
           <Button variant="goldOutline" size="xl" onClick={() => setDone(null)}>
             Novo pedido
           </Button>
@@ -174,7 +176,7 @@ export function ReservationForm() {
         </div>
         <div className="min-w-0">
           <Label htmlFor="time" className="eyebrow text-[0.65rem]">Hora</Label>
-          <Input id="time" type="time" min={restaurant.hours.open} max={restaurant.hours.close} step={900} value={form.time} onChange={set("time")} className={`mt-2 ${field} [color-scheme:dark]`} aria-invalid={!!errors.time} aria-describedby={errors.time ? "time-error" : undefined} />
+          <Input id="time" type="time" min={restaurant.hours.confirmed ? restaurant.hours.open : undefined} max={restaurant.hours.confirmed ? restaurant.hours.close : undefined} step={900} value={form.time} onChange={set("time")} className={`mt-2 ${field} [color-scheme:dark]`} aria-invalid={!!errors.time} aria-describedby={errors.time ? "time-error" : undefined} />
           {err("time")}
         </div>
         <div className="sm:col-span-2">
@@ -194,13 +196,12 @@ export function ReservationForm() {
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {submitting ? "A enviar…" : "Pedir reserva"}
         </Button>
-        <Button type="button" variant="whatsapp" size="xl" onClick={sendWhatsApp} className="flex-1">
+        {restaurant.whatsapp.confirmed ? <Button type="button" variant="whatsapp" size="xl" onClick={sendWhatsApp} disabled={submitting} className="flex-1">
           <WhatsAppIcon className="h-4 w-4" /> Reservar por WhatsApp
-        </Button>
+        </Button> : null}
       </div>
       <p className="mt-5 text-center text-xs text-muted-foreground">
-        "Pedir reserva" envia o pedido ao restaurante. "Reservar por WhatsApp" abre uma conversa com os seus dados já
-        escritos. O pedido fica sujeito a confirmação pelo restaurante. Horário publicado: {restaurant.hours.display}.
+        O pedido fica sujeito a confirmação pelo restaurante. Os seus dados são usados para gerir esta reserva e não são apresentados publicamente. {restaurant.hours.confirmed ? `Horário: ${restaurant.hours.display}.` : "Horário de atendimento a confirmar."}
       </p>
     </form>
   );

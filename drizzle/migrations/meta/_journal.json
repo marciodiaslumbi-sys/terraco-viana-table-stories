@@ -8,6 +8,13 @@
       "when": 1794489598261,
       "tag": "0000_create_reservation_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795391984496,
+      "tag": "0001_private_owner_reservations",
+      "breakpoints": true
     }
   ]
 }

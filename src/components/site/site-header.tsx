@@ -58,26 +58,26 @@ export function SiteHeader() {
 
         <Sheet>
           <SheetTrigger asChild>
-            <button
+            <Button variant="ghost"
               type="button"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground lg:hidden"
               aria-label="Abrir menu"
             >
               <Menu className="h-5 w-5" />
-            </button>
+            </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-full max-w-sm border-l border-border bg-background p-0 [&>button]:hidden">
             <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
             <div className="flex items-center justify-between px-6 py-5">
               <Logo />
               <SheetClose asChild>
-                <button
+                <Button variant="ghost"
                   type="button"
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-border"
                   aria-label="Fechar menu"
                 >
                   <X className="h-5 w-5" />
-                </button>
+                </Button>
               </SheetClose>
             </div>
             <nav className="mt-6 flex flex-col px-6" aria-label="Navegação móvel">
