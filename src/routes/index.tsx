@@ -76,7 +76,7 @@ function Index() {
           <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-border px-6 text-sm">
             <InfoItem icon={<MapPin className="h-4 w-4" />} label="Morada" value={`${restaurant.address.street}, ${restaurant.address.area}`} pending={!restaurant.address.confirmed} />
             <InfoItem icon={<Clock className="h-4 w-4" />} label="Horário" value={restaurant.hours.display} pending={!restaurant.hours.confirmed} />
-            <InfoItem icon={<Phone className="h-4 w-4" />} label="Telefone" value={restaurant.phone.display} href={restaurant.phone.confirmed ? `tel:${restaurant.phone.tel}` : undefined} pending={!restaurant.phone.confirmed} />
+            <InfoItem icon={<Phone className="h-4 w-4" />} label="Telefone" value={restaurant.phone.display} {...(restaurant.phone.confirmed ? { href: `tel:${restaurant.phone.tel}` } : {})} pending={!restaurant.phone.confirmed} />
           </div>
         </div>
       </section>
@@ -86,7 +86,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl divide-y divide-border px-2 text-sm">
           <InfoItem icon={<MapPin className="h-4 w-4" />} label="Morada" value={`${restaurant.address.street}, ${restaurant.address.area}`} pending={!restaurant.address.confirmed} href={restaurant.mapsUrl} external />
           <InfoItem icon={<Clock className="h-4 w-4" />} label="Horário" value={restaurant.hours.display} pending={!restaurant.hours.confirmed} />
-          <InfoItem icon={<Phone className="h-4 w-4" />} label="Telefone" value={restaurant.phone.display} href={restaurant.phone.confirmed ? `tel:${restaurant.phone.tel}` : undefined} pending={!restaurant.phone.confirmed} />
+          <InfoItem icon={<Phone className="h-4 w-4" />} label="Telefone" value={restaurant.phone.display} {...(restaurant.phone.confirmed ? { href: `tel:${restaurant.phone.tel}` } : {})} pending={!restaurant.phone.confirmed} />
         </div>
       </section>
 

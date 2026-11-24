@@ -10,17 +10,23 @@ function toMinutes(hhmm: string) {
 
 /** Hora dentro do horário publicado (abertura–fecho). */
 export function isWithinOpeningHours(time: string) {
-  if (!/^\d{2}:\d{2}$/.test(time)) return false;
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return false;
+  // Não impor um horário comercial que o proprietário ainda não confirmou.
+  if (!restaurant.hours.confirmed) return true;
   const t = toMinutes(time);
   return t >= toMinutes(restaurant.hours.open) && t <= toMinutes(restaurant.hours.close);
 }
 
-/** Data de hoje ou futura (tolerância de 1 dia para diferenças de fuso horário). */
+export function restaurantToday(now: Date = new Date()) {
+  return new Date(now.getTime() + 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+/** Data real de hoje ou futura, no fuso horário de Luanda (UTC+1). */
 export function isNotPastDate(date: string, now: Date = new Date()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
-  const d = new Date(`${date}T23:59:59Z`).getTime();
-  if (Number.isNaN(d)) return false;
-  return d >= now.getTime() - 24 * 60 * 60 * 1000;
+  const d = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== date) return false;
+  return date >= restaurantToday(now);
 }
 
 export const reservationSchema = z.object({
@@ -30,13 +36,14 @@ export const reservationSchema = z.object({
     .trim()
     .min(9, "Indique um telefone válido.")
     .max(20, "Telefone demasiado longo.")
-    .regex(/^[+\d\s()-]+$/, "Use apenas números, espaços e o sinal +."),
+    .regex(/^[+\d\s()-]+$/, "Use apenas números, espaços e o sinal +.")
+    .refine((value) => value.replace(/\D/g, "").length >= 9, "Indique pelo menos 9 dígitos no telefone."),
   date: z.string().refine((v) => isNotPastDate(v), "Escolha uma data a partir de hoje."),
   time: z
     .string()
     .refine(
       (v) => isWithinOpeningHours(v),
-      `Escolha uma hora entre ${restaurant.hours.open} e ${restaurant.hours.close}.`,
+      restaurant.hours.confirmed ? `Escolha uma hora entre ${restaurant.hours.open} e ${restaurant.hours.close}.` : "Indique uma hora válida.",
     ),
   guests: z.coerce
     .number()

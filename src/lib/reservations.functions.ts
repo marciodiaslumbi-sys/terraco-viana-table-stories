@@ -19,8 +19,8 @@ export const submitReservation = createServerFn({ method: "POST" })
       .single();
 
     if (error || !row) {
-      console.error("Falha ao guardar reserva:", error);
-      throw new Error("Não foi possível registar o pedido. Tente novamente ou contacte-nos por WhatsApp.");
+      console.error("Falha ao guardar reserva:", error?.code);
+      throw new Error("Não foi possível registar o pedido. Tente novamente.");
     }
     return { id: row.id };
   });

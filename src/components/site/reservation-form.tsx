@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { restaurant } from "@/content/site";
-import { MAX_GUESTS, reservationSchema } from "@/lib/reservation-schema";
+import { MAX_GUESTS, reservationSchema, restaurantToday } from "@/lib/reservation-schema";
 import { submitReservation } from "@/lib/reservations.functions";
 import { reservationMessage, whatsappUrl, formatDatePt } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./whatsapp-icon";
@@ -16,9 +16,7 @@ type FormState = { name: string; phone: string; date: string; time: string; gues
 const empty: FormState = { name: "", phone: "", date: "", time: "", guests: "2", notes: "" };
 
 function todayIso() {
-  const d = new Date();
-  const off = d.getTimezoneOffset();
-  return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+  return restaurantToday();
 }
 
 export function ReservationForm() {
@@ -31,7 +29,7 @@ export function ReservationForm() {
   const confirmRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Data mínima calculada no navegador (fuso horário do cliente).
+  // Data mínima no fuso horário do restaurante, calculada após hidratação.
   useEffect(() => setMinDate(todayIso()), []);
 
   // Leva a confirmação para o ecrã (importante no telemóvel).
@@ -186,7 +184,7 @@ export function ReservationForm() {
         </div>
         <div className="sm:col-span-2">
           <Label htmlFor="notes" className="eyebrow text-[0.65rem]">Observações (opcional)</Label>
-          <Textarea id="notes" value={form.notes} onChange={set("notes")} placeholder="Aniversário, cadeira de bebé, preferência de mesa…" className="mt-2 min-h-24 rounded-lg border-input bg-background/60 text-base" maxLength={500} />
+          <Textarea id="notes" value={form.notes} onChange={set("notes")} placeholder="Informações adicionais sobre o seu pedido…" className="mt-2 min-h-24 rounded-lg border-input bg-background/60 text-base" maxLength={500} />
           {err("notes")}
         </div>
       </div>

@@ -1,10 +1,10 @@
 # Roadmap
 
 ## Finalização comercial
-- [ ] Retirar imagens artificiais e informações comerciais não confirmadas.
-- [ ] Implementar consulta privada e atualização de estado das reservas.
-- [ ] Rever páginas, contactos, SEO e apresentação em diferentes ecrãs.
-- [ ] Testar reservas e permissões e preparar relatório de entrega.
+- [x] Retirar imagens artificiais e informações comerciais não confirmadas.
+- [x] Implementar consulta privada e atualização de estado das reservas.
+- [x] Rever páginas, contactos, SEO e apresentação em diferentes ecrãs.
+- [x] Testar reservas e permissões e preparar relatório de entrega.
 - [ ] Fotografias reais autorizadas — aguarda envio ou canal oficial.
 - [ ] Autorizar conta do proprietário — aguarda email.
 
@@ -17,6 +17,6 @@
 - [x] Fase 2.4 Mapa mais próximo da morada
 - [x] Fase 3.1 Cada página termina com chamada para reservar
 - [x] Fase 4 Testes telemóvel/tablet/computador
-- [ ] Fase 3.2 Página do proprietário — aguarda decisão do utilizador (opcional)
+- [x] Fase 3.2 Página do proprietário — implementada e testada; autorização real aguarda email
 - [ ] Fase 3.3 Aviso por email — aguarda autorização (domínio próprio)
 - [ ] Fase 5 PDF de apresentação — aguarda pedido do utilizador

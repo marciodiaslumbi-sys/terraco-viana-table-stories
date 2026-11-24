@@ -15,6 +15,13 @@
       "when": 1795391984496,
       "tag": "0001_private_owner_reservations",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795558026472,
+      "tag": "0002_owner_role_check_invoker",
+      "breakpoints": true
     }
   ]
 }

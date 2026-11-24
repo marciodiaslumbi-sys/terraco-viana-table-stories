@@ -18,7 +18,7 @@ export const listOwnerReservations = createServerFn({ method: "POST" })
     if (data.status !== "todas") query = query.eq("status", data.status);
     if (data.date) query = query.eq("reservation_date", data.date);
     // Escape filter operators and wildcards; the search is never raw query syntax.
-    const search = data.search.replace(/[^\p{L}\p{N}\s+()-]/gu, "").trim();
+    const search = data.search.replace(/[^\p{L}\p{N}\s+-]/gu, "").trim();
     if (search) query = query.or(`name.ilike.%${search}%,phone.ilike.%${search}%`);
     const { data: requests, count, error } = await query.range(data.page * 25, data.page * 25 + 24);
     if (error) throw new Error("Não foi possível carregar os pedidos de reserva.");
