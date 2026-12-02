@@ -1,5 +1,33 @@
 # Terraco Viana Table Stories
 
+## Estado atual e entrega
+
+Consulte [DELIVERY.md](./DELIVERY.md) para o relatório, testes realizados e pendências. O site preserva a identidade preta e dourada e não utiliza fotografias artificiais.
+
+### Área privada
+- `/auth`: entrada com Google ou Lovable. A entrada não atribui direitos de proprietário.
+- `/proprietario`: pedidos privados, filtros, pesquisa e alteração dos estados.
+- Apenas uma conta com a função protegida `admin` em `public.user_roles` tem acesso. Não existe atribuição automática ou formulário público para obter essa função.
+- Quando o proprietário fornecer o email, deve entrar primeiro com essa conta. A autorização é depois atribuída através das ferramentas privilegiadas do Lovable Cloud, ao identificador da conta verificada. Nunca atribuir por dados de perfil editáveis.
+- A alteração de estado não envia email ou WhatsApp ao cliente.
+
+### Conteúdo e fotografias
+O conteúdo editável encontra-se em `src/content/site.ts`. Fotografias ausentes ficam como `null`; a galeria aguarda fotografias oficiais autorizadas. Novos ficheiros de fotografia devem ser otimizados e armazenados através de Lovable Assets, usando o respetivo `.asset.json`. Não reintroduzir imagens de IA ou fotografias de outros estabelecimentos.
+
+### Publicação e serviços externos
+- Lovable Cloud: reservas, contas e permissões.
+- Google Maps: mapa da morada publicada, ainda a confirmar pelo proprietário.
+- Google Fonts: tipos de letra, com alternativas locais de sistema caso o serviço não responda.
+- Avisos por email: não configurados.
+- `public/sitemap.xml` e `public/robots.txt` usam o endereço principal previsto; atualizar ambos se o domínio definitivo mudar.
+- A configuração atual de alojamento é a gerida pelo Lovable. Vercel não foi validada; reservas e acesso privado precisam de execução do lado do servidor, não apenas alojamento estático. Nunca colocar chaves privadas em variáveis públicas.
+
+### Verificação
+Executar `bunx vitest run --maxWorkers=2` para os testes existentes. A publicação deve ser seguida de um teste no endereço definitivo, incluindo entrada real do proprietário, envio de reserva e alteração de estado.
+
+---
+O texto abaixo conserva o briefing inicial como referência histórica; as regras atuais de fotografias e conteúdo confirmado prevalecem.
+
 PROMPT PROFISSIONAL — WEBSITE DO RESTAURANTE TERRAÇO
 
 
