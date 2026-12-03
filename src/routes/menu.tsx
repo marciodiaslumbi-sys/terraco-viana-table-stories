@@ -27,7 +27,7 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   return (
     <>
-      <PageHero eyebrow="Menu gastronómico" title="À mesa no Terraço" text="Pratos e preços serão publicados após confirmação pelo restaurante." image={images.churrasco} />
+      <PageHero eyebrow="Menu gastronómico" title="À mesa no Terraço" text="Pratos e preços serão publicados após confirmação pelo restaurante." image={images.buffet} />
       <MenuCategoryNav />
       <div className="mx-auto max-w-6xl space-y-16 px-6 py-14 md:space-y-24 md:py-20">
         {menuCategories.map((c) => (

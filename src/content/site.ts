@@ -1,3 +1,12 @@
+import fachadaNoite from "@/assets/fotos/fachada-noite.webp.asset.json";
+import fachadaDia from "@/assets/fotos/fachada-dia.webp.asset.json";
+import buffetPratos from "@/assets/fotos/buffet-pratos.webp.asset.json";
+import buffetQuentes from "@/assets/fotos/buffet-quentes.webp.asset.json";
+import ilhaBuffet from "@/assets/fotos/ilha-buffet.webp.asset.json";
+import frutaLaranja from "@/assets/fotos/fruta-laranja.webp.asset.json";
+import vitrineSobremesas from "@/assets/fotos/vitrine-sobremesas.webp.asset.json";
+import salaRefeicoes from "@/assets/fotos/sala-refeicoes.webp.asset.json";
+
 /**
  * Conteúdo editável do site do Restaurante Terraço.
  * Altere textos, contactos, pratos e imagens aqui — todas as páginas leem deste ficheiro.
@@ -5,8 +14,9 @@
  */
 // Apenas URLs de fotografias reais oficiais e autorizadas. Sem fotografia: null.
 export const images: Record<"hero" | "angolano" | "portugues" | "churrasco" | "buffet" | "sobremesa" | "bebidas" | "interior" | "eventos" | "cozinha", string | null> = {
-  hero: null, angolano: null, portugues: null, churrasco: null, buffet: null,
-  sobremesa: null, bebidas: null, interior: null, eventos: null, cozinha: null,
+  // Fotografias reais do Restaurante Terraço fornecidas pelo responsável do projeto.
+  hero: fachadaNoite.url, angolano: null, portugues: null, churrasco: null, buffet: buffetPratos.url,
+  sobremesa: vitrineSobremesas.url, bebidas: null, interior: salaRefeicoes.url, eventos: null, cozinha: fachadaDia.url,
 };
 
 export const restaurant = {
@@ -40,7 +50,7 @@ export const about = {
   paragraphs: [
     "O Restaurante Terraço está localizado em Viana, Luanda, Angola.",
     "A história, o conceito gastronómico e as características do espaço aguardam confirmação pelo proprietário.",
-    "As fotografias oficiais e a carta serão acrescentadas após autorização do restaurante.",
+    "A carta com pratos e preços será acrescentada após confirmação do restaurante.",
   ],
   pillars: [
     { title: "Identidade gastronómica", text: "Informação a confirmar pelo restaurante." },
@@ -124,7 +134,16 @@ export type GalleryImage = {
 /** Adicionar apenas fotografias oficiais autorizadas, através dos respetivos asset pointers.
  * Fotografias reais: illustrative: false. Não adicionar imagens de IA ou de outros restaurantes.
  */
-export const gallery: GalleryImage[] = [];
+export const gallery: GalleryImage[] = [
+  { src: fachadaNoite.url, alt: "Fachada do Restaurante Terraço à noite", category: "Espaço", illustrative: false },
+  { src: fachadaDia.url, alt: "Fachada e entrada do restaurante durante o dia", category: "Espaço", illustrative: false },
+  { src: salaRefeicoes.url, alt: "Sala de refeições com mesas postas", category: "Espaço", illustrative: false },
+  { src: ilhaBuffet.url, alt: "Ilha do buffet com pratos e acompanhamentos", category: "Espaço", illustrative: false },
+  { src: buffetPratos.url, alt: "Pratos do buffet", category: "Pratos", illustrative: false },
+  { src: buffetQuentes.url, alt: "Pratos quentes e acompanhamentos no buffet", category: "Pratos", illustrative: false },
+  { src: vitrineSobremesas.url, alt: "Vitrine de sobremesas", category: "Pratos", illustrative: false },
+  { src: frutaLaranja.url, alt: "Laranja fatiada no buffet de fruta", category: "Pratos", illustrative: false },
+];
 
 /** Há imagens ilustrativas no site? Usado para mostrar/esconder os avisos. */
 export const hasIllustrativeImages = gallery.some((g) => g.illustrative);
