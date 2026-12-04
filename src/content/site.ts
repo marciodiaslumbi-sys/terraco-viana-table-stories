@@ -1,3 +1,13 @@
+import pBife from "@/assets/fotos/prato-portugues-bife.webp.asset.json";
+import pBacalhau from "@/assets/fotos/prato-portugues-bacalhau.webp.asset.json";
+import aFunje from "@/assets/fotos/prato-angolano-funje.webp.asset.json";
+import aPeixe from "@/assets/fotos/prato-angolano-peixe.webp.asset.json";
+import churrascoG from "@/assets/fotos/churrasco-grelhados.webp.asset.json";
+import hamburguer from "@/assets/fotos/hamburguer.webp.asset.json";
+import bSidra from "@/assets/fotos/bebida-sidra.webp.asset.json";
+import bBatidos from "@/assets/fotos/bebidas-batidos.webp.asset.json";
+import bSumo from "@/assets/fotos/bebidas-sumo.webp.asset.json";
+import bLicor from "@/assets/fotos/bebida-licor.webp.asset.json";
 import fachadaNoite from "@/assets/fotos/fachada-noite.webp.asset.json";
 import fachadaDia from "@/assets/fotos/fachada-dia.webp.asset.json";
 import buffetPratos from "@/assets/fotos/buffet-pratos.webp.asset.json";
@@ -15,8 +25,8 @@ import salaRefeicoes from "@/assets/fotos/sala-refeicoes.webp.asset.json";
 // Apenas URLs de fotografias reais oficiais e autorizadas. Sem fotografia: null.
 export const images: Record<"hero" | "angolano" | "portugues" | "churrasco" | "buffet" | "sobremesa" | "bebidas" | "interior" | "eventos" | "cozinha", string | null> = {
   // Fotografias reais do Restaurante Terraço fornecidas pelo responsável do projeto.
-  hero: fachadaNoite.url, angolano: null, portugues: null, churrasco: null, buffet: buffetPratos.url,
-  sobremesa: vitrineSobremesas.url, bebidas: null, interior: salaRefeicoes.url, eventos: null, cozinha: fachadaDia.url,
+  hero: fachadaNoite.url, angolano: aFunje.url, portugues: pBacalhau.url, churrasco: churrascoG.url, buffet: buffetPratos.url,
+  sobremesa: vitrineSobremesas.url, bebidas: bBatidos.url, interior: salaRefeicoes.url, eventos: null, cozinha: fachadaDia.url,
 };
 
 export const restaurant = {
@@ -32,9 +42,9 @@ export const restaurant = {
     city: "Luanda",
     country: "Angola",
   },
-  phone: { display: "+244 923 313 703", tel: "+244923313703", confirmed: false },
+  phone: { display: "+244 923 313 703", tel: "+244923313703", confirmed: true },
   // Número usado nos botões de WhatsApp (só dígitos, com indicativo).
-  whatsapp: { number: "244923313703", confirmed: false },
+  whatsapp: { number: "244923313703", confirmed: true },
   hours: { display: "07h00 – 23h30", open: "07:00", close: "23:30", confirmed: false },
   mapsUrl: "https://maps.app.goo.gl/Aq57hacBgpEmeCbe7",
   // Mapa centrado na morada (sem nome do restaurante, para não marcar outro "Terraço"), zoom de rua.
@@ -135,6 +145,16 @@ export type GalleryImage = {
  * Fotografias reais: illustrative: false. Não adicionar imagens de IA ou de outros restaurantes.
  */
 export const gallery: GalleryImage[] = [
+  { src: aFunje.url, alt: "Prato angolano com funje", category: "Pratos", illustrative: false },
+  { src: aPeixe.url, alt: "Prato angolano de peixe com feijão", category: "Pratos", illustrative: false },
+  { src: pBacalhau.url, alt: "Prato português de bacalhau com grão", category: "Pratos", illustrative: false },
+  { src: pBife.url, alt: "Prato português de bife com ovo e batata frita", category: "Pratos", illustrative: false },
+  { src: churrascoG.url, alt: "Churrasco de grelhados com batata frita", category: "Pratos", illustrative: false },
+  { src: hamburguer.url, alt: "Hambúrguer", category: "Pratos", illustrative: false },
+  { src: bBatidos.url, alt: "Batidos de fruta", category: "Pratos", illustrative: false },
+  { src: bSumo.url, alt: "Sumo e refrigerante servidos à mesa", category: "Pratos", illustrative: false },
+  { src: bSidra.url, alt: "Sidra servida na sala", category: "Pratos", illustrative: false },
+  { src: bLicor.url, alt: "Licor de natas servido em copo", category: "Pratos", illustrative: false },
   { src: fachadaNoite.url, alt: "Fachada do Restaurante Terraço à noite", category: "Espaço", illustrative: false },
   { src: fachadaDia.url, alt: "Fachada e entrada do restaurante durante o dia", category: "Espaço", illustrative: false },
   { src: salaRefeicoes.url, alt: "Sala de refeições com mesas postas", category: "Espaço", illustrative: false },
