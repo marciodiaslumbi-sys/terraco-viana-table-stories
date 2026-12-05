@@ -40,7 +40,7 @@ function ReservasPage() {
           <div>
             <p className="eyebrow">WhatsApp</p>
             <p className="mt-2 text-foreground/85">{restaurant.phone.display}<PendingBadge show={!restaurant.whatsapp.confirmed} /></p>
-            {restaurant.whatsapp.confirmed ? null : {restaurant.whatsapp.confirmed ? null : <p className="mt-2 text-xs text-muted-foreground">O contacto por WhatsApp ficará disponível depois de o restaurante confirmar o número.</p>}}
+            {restaurant.whatsapp.confirmed ? null : <p className="mt-2 text-xs text-muted-foreground">O contacto por WhatsApp ficará disponível depois de o restaurante confirmar o número.</p>}
           </div>
         </div>
         <div className="order-1 min-w-0 lg:order-2">
