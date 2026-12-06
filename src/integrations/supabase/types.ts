@@ -14,6 +14,214 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_log: {
+        Row: {
+          action: string
+          created_at: string
+          details: NonNullable<Json>
+          entity: string
+          entity_id: string | null
+          id: string
+          user_email: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          details?: NonNullable<Json>
+          entity: string
+          entity_id?: string | null
+          id?: string
+          user_email?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          details?: NonNullable<Json>
+          entity?: string
+          entity_id?: string | null
+          id?: string
+          user_email?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      menu_categories: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          kind: string
+          position: number
+          slug: string
+          title: string
+          updated_at: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          kind?: string
+          position?: number
+          slug: string
+          title: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          kind?: string
+          position?: number
+          slug?: string
+          title?: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      menu_items: {
+        Row: {
+          category_id: string
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          name: string
+          position: number
+          price_kz: number | null
+          updated_at: string
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          category_id: string
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          name: string
+          position?: number
+          price_kz?: number | null
+          updated_at?: string
+          visible?: boolean
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          position?: number
+          price_kz?: number | null
+          updated_at?: string
+          visible?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menu_items_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "menu_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_methods: {
+        Row: {
+          details: string
+          enabled: boolean
+          instructions: string
+          key: string
+          name: string
+          position: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          details?: string
+          enabled?: boolean
+          instructions?: string
+          key: string
+          name: string
+          position?: number
+          updated_at?: string
+        }
+        Update: {
+          details?: string
+          enabled?: boolean
+          instructions?: string
+          key?: string
+          name?: string
+          position?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount_kz: number
+          created_at: string
+          created_by: string | null
+          id: string
+          method_key: string
+          notes: string
+          reference: string
+          reservation_id: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_kz: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          method_key: string
+          notes?: string
+          reference?: string
+          reservation_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount_kz?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          method_key?: string
+          notes?: string
+          reference?: string
+          reservation_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_method_key_fkey"
+            columns: ["method_key"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["key"]
+          },
+          {
+            foreignKeyName: "payments_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservation_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reservation_requests: {
         Row: {
           created_at: string
@@ -54,6 +262,40 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_profiles: {
+        Row: {
+          active: boolean
+          can_edit_menu: boolean
+          can_update_reservations: boolean
+          created_at: string
+          display_name: string
+          email: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          can_edit_menu?: boolean
+          can_update_reservations?: boolean
+          created_at?: string
+          display_name?: string
+          email: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          can_edit_menu?: boolean
+          can_update_reservations?: boolean
+          created_at?: string
+          display_name?: string
+          email?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -78,6 +320,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_edit_menu: { Args: { _uid: string }; Returns: boolean }
+      can_update_reservations: { Args: { _uid: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -85,9 +329,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      staff_level: { Args: { _uid: string }; Returns: number }
     }
     Enums: {
-      app_role: "admin"
+      app_role: "admin" | "owner" | "manager" | "staff"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -215,7 +460,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin"],
+      app_role: ["admin", "owner", "manager", "staff"],
     },
   },
 } as const
