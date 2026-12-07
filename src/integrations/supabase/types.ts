@@ -90,6 +90,7 @@ export type Database = {
       }
       menu_items: {
         Row: {
+          available: boolean
           category_id: string
           created_at: string
           description: string
@@ -103,6 +104,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          available?: boolean
           category_id: string
           created_at?: string
           description?: string
@@ -115,6 +117,7 @@ export type Database = {
           visible?: boolean
         }
         Update: {
+          available?: boolean
           category_id?: string
           created_at?: string
           description?: string
@@ -135,6 +138,52 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      orders: {
+        Row: {
+          address: string
+          created_at: string
+          customer_name: string
+          id: string
+          items: NonNullable<Json>
+          mode: string
+          notes: string
+          payment_method: string | null
+          phone: string
+          status: string
+          total_kz: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          created_at?: string
+          customer_name: string
+          id?: string
+          items: NonNullable<Json>
+          mode?: string
+          notes?: string
+          payment_method?: string | null
+          phone: string
+          status?: string
+          total_kz: number
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          created_at?: string
+          customer_name?: string
+          id?: string
+          items?: NonNullable<Json>
+          mode?: string
+          notes?: string
+          payment_method?: string | null
+          phone?: string
+          status?: string
+          total_kz?: number
+          updated_at?: string
+        }
+        Relationships: []
       }
       payment_methods: {
         Row: {
