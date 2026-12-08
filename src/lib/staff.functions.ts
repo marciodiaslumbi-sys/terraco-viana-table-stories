@@ -57,10 +57,10 @@ export const updateStaff = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: target } = await supabaseAdmin.from("user_roles").select("role").eq("user_id", data.userId);
     if ((target ?? []).some((r) => r.role === "owner")) throw new Error("A conta do proprietário não pode ser alterada aqui.");
-    const patch: Record<string, boolean> = {};
-    if (data.active !== undefined) patch["active"] = data.active;
-    if (data.canEditMenu !== undefined) patch["can_edit_menu"] = data.canEditMenu;
-    if (data.canUpdateReservations !== undefined) patch["can_update_reservations"] = data.canUpdateReservations;
+    const patch: { active?: boolean; can_edit_menu?: boolean; can_update_reservations?: boolean } = {};
+    if (data.active !== undefined) patch.active = data.active;
+    if (data.canEditMenu !== undefined) patch.can_edit_menu = data.canEditMenu;
+    if (data.canUpdateReservations !== undefined) patch.can_update_reservations = data.canUpdateReservations;
     if (Object.keys(patch).length) await supabaseAdmin.from("staff_profiles").update(patch).eq("user_id", data.userId);
     if (data.role) {
       await supabaseAdmin.from("user_roles").delete().eq("user_id", data.userId).neq("role", "owner");

@@ -27,7 +27,7 @@ export function formatKz(v: number) {
 export function cartTotal(lines: CartLine[]) {
   return lines.reduce((s, l) => s + l.price * l.qty, 0);
 }
-export function orderMessage(o: { name: string; phone: string; mode: string; address?: string; notes?: string; payment?: string }, lines: CartLine[], ref?: string) {
+export function orderMessage(o: { name: string; phone: string; mode: string; address?: string | undefined; notes?: string | undefined; payment?: string | undefined }, lines: CartLine[], ref?: string) {
   const out = [`Olá, ${restaurant.name}! Gostaria de fazer uma encomenda${ref ? ` (ref. ${ref.slice(0, 8)})` : ""}.`, ""];
   for (const l of lines) out.push(`• ${l.qty} × ${l.name} — ${formatKz(l.price * l.qty)}`);
   out.push("", `Total: ${formatKz(cartTotal(lines))}`, `Nome: ${o.name}`, `Telefone: ${o.phone}`, `Modo: ${o.mode === "entrega" ? "Entrega" : "Levantamento no restaurante"}`);
